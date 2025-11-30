@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>HidraAndina Consultants</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- Fuente Google -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --primary: #0b3b5b;
+      --primary-soft: #1f5f86;
+      --accent: #2eb5a3;
+      --bg: #f4f7fb;
+      --card-bg: #ffffff;
+      --text-main: #1f2933;
+      --text-soft: #6b7280;
+      --radius-big: 20px;
+      --radius: 12px;
+      --shadow-soft: 0 18px 40px rgba(15, 23, 42, 0.12);
+      --shadow-card: 0 10px 25px rgba(15, 23, 42, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Poppins", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top left, #e0f2fe 0, #f8fafc 40%, #e0fdf5 100%);
+      color: var(--text-main);
+      line-height: 1.6;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* HEADER */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(12px);
+      background: linear-gradient(to bottom, rgba(15, 23, 42, 0.92), rgba(15, 23, 42, 0.7), transparent);
+      color: #f9fafb;
+    }
+
+    .nav {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0.9rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .brand-logo {
+      width: 42px;
+      height: 42px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 20% 20%, #38bdf8, #0b3b5b);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 1rem;
+      color: #e5f6ff;
+      box-shadow: 0 10px 25px rgba(8, 47, 73, 0.6);
+    }
+
+    .brand-text-title {
+      font-size: 1.1rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .brand-text-sub {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      opacity: 0.85;
+      letter-spacing: 0.14em;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1rem;
+      font-size: 0.9rem;
+    }
+
+    .nav-links a {
+      padding: 0.3rem 0.65rem;
+      border-radius: 999px;
+      color: #e5e7eb;
+      transition: background 0.2s, transform 0.2s;
+    }
+
+    .nav-links a:hover {
+      background: rgba(248, 250, 252, 0.12);
+      transform: translateY(-1px);
+    }
+
+    .nav-cta {
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      background: linear-gradient(to right, #22c55e, #22d3ee);
+      color: #022c22;
+      font-weight: 500;
+      font-size: 0.85rem;
+      box-shadow: 0 10px 30px rgba(34, 197, 94, 0.3);
+    }
+
+    /* HERO */
+    .hero {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 2.5rem 1.25rem 3.5rem;
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .hero-left-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.2rem 0.7rem;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.08);
+      font-size: 0.75rem;
+      color: var(--primary-soft);
+      margin-bottom: 0.7rem;
+    }
+
+    .hero-left-badge span {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.1rem, 3.3vw, 2.7rem);
+      line-height: 1.2;
+      margin-bottom: 0.75rem;
+      color: #020617;
+    }
+
+    .hero-highlight {
+      background: linear-gradient(90deg, #0ea5e9, #22c55e);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      font-weight: 700;
+    }
+
+    .hero-subtitle {
+      font-size: 0.96rem;
+      color: var(--text-soft);
+      max-width: 480px;
+      margin-bottom: 1rem;
+    }
+
+    .hero-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.4rem;
+    }
+
+    .hero-tag {
+      font-size: 0.75rem;
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.06);
+      color: #0f172a;
+    }
+
+    .hero-cta-row {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .btn-primary {
+      padding: 0.55rem 1.3rem;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      background: linear-gradient(to right, #0369a1, #0ea5e9);
+      color: #eff6ff;
+      font-weight: 500;
+      font-size: 0.9rem;
+      box-shadow: 0 14px 30px rgba(8, 47, 73, 0.4);
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 18px 35px rgba(8, 47, 73, 0.55);
+    }
+
+    .btn-ghost {
+      padding: 0.5rem 0.9rem;
+      border-radius: 999px;
+      border: 1px solid rgba(15, 23, 42, 0.12);
+      background: rgba(255, 255, 255, 0.7);
+      cursor: pointer;
+      font-size: 0.85rem;
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      color: #0b3b5b;
+    }
+
+    .hero-note {
+      font-size: 0.78rem;
+      color: var(--text-soft);
+    }
+
+    .hero-right {
+      position: relative;
+    }
+
+    .hero-card {
+      border-radius: var(--radius-big);
+      overflow: hidden;
+      box-shadow: var(--shadow-soft);
+      background: radial-gradient(circle at top left, rgba(59, 130, 246, 0.18), #020617);
+      color: #e5e7eb;
+    }
+
+    .hero-card-img {
+      position: relative;
+      overflow: hidden;
+      max-height: 210px;
+    }
+
+    .hero-card-img img {
+      width: 100%;
+      height: 210px;
+      object-fit: cover;
+      filter: saturate(1.2) contrast(1.1);
+      transform: scale(1.04);
+    }
+
+    .hero-card-gradient {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(15, 23, 42, 0.85), transparent 45%);
+    }
+
+    .hero-card-content {
+      padding: 1.1rem 1.1rem 1.2rem;
+    }
+
+    .hero-card-title {
+      font-size: 0.98rem;
+      font-weight: 600;
+      margin-bottom: 0.3rem;
+    }
+
+    .hero-card-text {
+      font-size: 0.8rem;
+      color: #cbd5f5;
+      margin-bottom: 0.6rem;
+    }
+
+    .hero-card-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      margin-top: 0.4rem;
+      font-size: 0.7rem;
+    }
+
+    .hero-card-tag {
+      padding: 0.15rem 0.55rem;
+      border-radius: 999px;
+      background: rgba(15, 118, 110, 0.85);
+    }
+
+    /* MAIN LAYOUT */
+    main {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 1.25rem 3rem;
+    }
+
+    section {
+      margin-bottom: 2.5rem;
+    }
+
+    .section-title {
+      font-size: 1.4rem;
+      margin-bottom: 0.65rem;
+      color: var(--primary);
+    }
+
+    .section-subtitle {
+      font-size: 0.9rem;
+      color: var(--text-soft);
+      margin-bottom: 1.4rem;
+      max-width: 640px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.4rem;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      padding: 1.1rem 1.2rem;
+      box-shadow: var(--shadow-card);
+      font-size: 0.9rem;
+    }
+
+    .card h3 {
+      font-size: 1.02rem;
+      margin-bottom: 0.4rem;
+      color: var(--primary-soft);
+    }
+
+    .muted {
+      color: var(--text-soft);
+      font-size: 0.86rem;
+    }
+
+    .pill-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: 0.5rem;
+    }
+
+    .pill {
+      font-size: 0.75rem;
+      padding: 0.18rem 0.6rem;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.04);
+      color: #0f172a;
+    }
+
+    /* Proyecto Río Negro */
+    .project-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      gap: 1.4rem;
+      align-items: start;
+    }
+
+    .project-badge {
+      display: inline-flex;
+      padding: 0.16rem 0.5rem;
+      border-radius: 999px;
+      background: #eff6ff;
+      font-size: 0.7rem;
+      color: #2563eb;
+      margin-bottom: 0.4rem;
+    }
+
+    .project-image-card {
+      border-radius: var(--radius-big);
+      overflow: hidden;
+      box-shadow: var(--shadow-card);
+      background: #020617;
+    }
+
+    .project-image-card img {
+      width: 100%;
+      height: 210px;
+      object-fit: cover;
+      filter: saturate(1.05) contrast(1.08);
+    }
+
+    .project-caption {
+      padding: 0.7rem 0.9rem 0.9rem;
+      font-size: 0.8rem;
+      color: #e5e7eb;
+      background: radial-gradient(circle at top left, rgba(59, 130, 246, 0.28), #020617);
+    }
+
+    .project-caption span {
+      font-size: 0.72rem;
+      opacity: 0.9;
+    }
+
+    .badge-green {
+      display: inline-flex;
+      padding: 0.18rem 0.55rem;
+      border-radius: 999px;
+      background: rgba(34, 197, 94, 0.16);
+      color: #22c55e;
+      font-size: 0.68rem;
+      margin-top: 0.35rem;
+    }
+
+    /* TEAM */
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 1.1rem;
+    }
+
+    .team-card {
+      background: rgba(255, 255, 255, 0.96);
+      border-radius: var(--radius);
+      padding: 0.9rem 1rem;
+      box-shadow: var(--shadow-card);
+      font-size: 0.9rem;
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .team-role {
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: #0284c7;
+      margin-bottom: 0.15rem;
+    }
+
+    .team-card strong {
+      font-size: 0.98rem;
+    }
+
+    .team-card p {
+      font-size: 0.82rem;
+      color: var(--text-soft);
+      margin-top: 0.25rem;
+    }
+
+    .team-badge-dot {
+      position: absolute;
+      right: 12px;
+      top: 12px;
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: #22c55e;
+      box-shadow: 0 0 0 6px rgba(34, 197, 94, 0.18);
+    }
+
+    /* CONTACTO */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+      gap: 1.4rem;
+      align-items: center;
+    }
+
+    .contact-info p {
+      font-size: 0.9rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .contact-info a {
+      color: #0369a1;
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+    }
+
+    .contact-card {
+      background: radial-gradient(circle at top left, #0ea5e9, #0b3b5b);
+      color: #e5f6ff;
+      border-radius: var(--radius-big);
+      padding: 1rem 1.2rem;
+      box-shadow: var(--shadow-soft);
+      font-size: 0.85rem;
+    }
+
+    .contact-card h3 {
+      font-size: 1rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .contact-chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.3rem;
+      margin-top: 0.5rem;
+      font-size: 0.75rem;
+    }
+
+    .contact-chip {
+      padding: 0.18rem 0.6rem;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.18);
+    }
+
+    /* FOOTER */
+    footer {
+      margin-top: 1rem;
+      padding: 1.1rem 1.25rem 1.4rem;
+      text-align: center;
+      font-size: 0.78rem;
+      color: #9ca3af;
+    }
+
+    footer span {
+      color: #e5e7eb;
+    }
+
+    @media (max-width: 840px) {
+      .hero {
+        grid-template-columns: minmax(0, 1fr);
+        padding-top: 1.6rem;
+      }
+
+      .project-layout,
+      .contact-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .nav {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.6rem;
+      }
+
+      .nav-links {
+        width: 100%;
+        justify-content: flex-start;
+        flex-wrap: wrap;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <div class="brand">
+      <div class="brand-logo">HA</div>
+      <div>
+        <div class="brand-text-title">HidraAndina</div>
+        <div class="brand-text-sub">Consultants</div>
+      </div>
+    </div>
+    <nav class="nav-links">
+      <a href="#inicio">Inicio</a>
+      <a href="#nosotros">Nosotros</a>
+      <a href="#proyecto">Proyecto Río Negro</a>
+      <a href="#equipo">Equipo</a>
+      <a href="#contacto" class="nav-cta">Contacto</a>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<section id="inicio" class="hero">
+  <div>
+    <div class="hero-left-badge">
+      <span>Ingeniería civil & recursos hídricos</span>
+    </div>
+    <h1>
+      Soluciones <span class="hero-highlight">hidráulicas andinas</span>
+      con enfoque técnico y sostenible.
+    </h1>
+    <p class="hero-subtitle">
+      HidraAndina Consultants es un grupo de cinco ingenieros civiles dedicados al diseño
+      de infraestructura hidráulica segura, eficiente y adaptada al territorio colombiano.
+      Este sitio presenta la empresa y el proyecto de una pequeña central hidroeléctrica
+      en la cuenca del Río Negro.
+    </p>
+
+    <div class="hero-tags">
+      <div class="hero-tag">Pequeñas centrales hidroeléctricas (PCH)</div>
+      <div class="hero-tag">Diseño conceptual de presas</div>
+      <div class="hero-tag">Gestión integral del recurso hídrico</div>
+    </div>
+
+    <div class="hero-cta-row">
+      <button class="btn-primary" onclick="document.getElementById('proyecto').scrollIntoView({behavior:'smooth'})">
+        Ver proyecto Río Negro
+      </button>
+      <button class="btn-ghost" onclick="document.getElementById('equipo').scrollIntoView({behavior:'smooth'})">
+        Conocer al equipo →
+      </button>
+    </div>
+
+    <p class="hero-note">
+      Proyecto académico – Tarea 4 de Hidráulica | Universidad (semestre 2025-20)
+    </p>
+  </div>
+
+  <div class="hero-right">
+    <div class="hero-card">
+      <div class="hero-card-img">
+        <!-- Foto 1: río en montaña -->
+        <img src="https://images.unsplash.com/photo-1500431528151-3264b53cbd40?auto=format&fit=crop&w=1200&q=80" alt="Río en cañón andino" />
+        <div class="hero-card-gradient"></div>
+      </div>
+      <div class="hero-card-content">
+        <div class="hero-card-title">Cuenca andina, energía limpia</div>
+        <div class="hero-card-text">
+          Tramo seleccionado del Río Negro (Cundinamarca–Boyacá), caracterizado por
+          pendientes pronunciadas, cañones angostos y un contexto ideal para el
+          aprovechamiento hidroeléctrico a pequeña escala.
+        </div>
+        <div class="hero-card-tags">
+          <div class="hero-card-tag">Río Negro</div>
+          <div class="hero-card-tag">Cundinamarca</div>
+          <div class="hero-card-tag">Andes colombianos</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<main>
+  <!-- NOSOTROS -->
+  <section id="nosotros">
+    <h2 class="section-title">Quiénes somos</h2>
+    <p class="section-subtitle">
+      HidraAndina Consultants nace como una iniciativa académica conformada por cinco
+      ingenieros civiles que integran conocimientos en hidráulica, geotecnia, estructuras,
+      topografía y gestión de proyectos para proponer soluciones coherentes con la realidad
+      del territorio colombiano.
+    </p>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3>Misión</h3>
+        <p>
+          Diseñar e implementar soluciones hidráulicas e infraestructurales innovadoras que
+          aprovechen de manera sostenible los recursos hídricos del país, garantizando
+          eficiencia, seguridad y beneficios sociales para las comunidades que dependen de ellos.
+        </p>
+      </div>
+      <div class="card">
+        <h3>Visión</h3>
+        <p>
+          Ser reconocidos como una firma consultora líder en el diseño de obras hidráulicas en
+          la región andina, destacada por su excelencia técnica, su enfoque ambiental y su
+          capacidad para transformar los desafíos del territorio colombiano en oportunidades
+          de desarrollo.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROYECTO RÍO NEGRO -->
+  <section id="proyecto">
+    <h2 class="section-title">Proyecto: Pequeña Central Hidroeléctrica en el Río Negro</h2>
+    <p class="section-subtitle">
+      El proyecto se desarrolla en un tramo de la cuenca del Río Negro, en la vertiente
+      occidental de la Cordillera Oriental, entre zonas rurales cercanas a los municipios
+      de La Vega y Villeta (Cundinamarca). La selección del sitio se basa en criterios
+      topográficos, hidráulicos, ambientales y sociales.
+    </p>
+
+    <div class="project-layout">
+      <div>
+        <div class="project-badge">Contexto físico–geográfico</div>
+        <p class="muted">
+          El Río Negro desciende desde zonas montañosas de clima templado–frío hasta áreas
+          de clima cálido, generando una marcada diferencia de altura en pocos kilómetros.
+          Esta configuración crea condiciones favorables para una PCH de pasada, con:
+        </p>
+        <ul class="muted" style="padding-left:1.1rem; margin-top:0.4rem; font-size:0.85rem;">
+          <li>Pendientes pronunciadas y encañonamiento del cauce.</li>
+          <li>Posibilidad de ubicar una bocatoma, canal de conducción, cámara de carga y tubería forzada dentro del mismo valle.</li>
+          <li>Proximidad relativa a centros poblados y redes eléctricas existentes.</li>
+        </ul>
+        <p class="muted" style="margin-top:0.7rem;">
+          A partir de este tramo se definirá el caudal de diseño, el nivel mínimo de embalse
+          (si aplica), la sección de la rápida, el rebosadero y la estructura de disipación,
+          siguiendo los criterios establecidos en la Tarea 4 de Hidráulica.
+        </p>
+        <div class="pill-list" style="margin-top:0.8rem;">
+          <div class="pill">Régimen de lluvias bimodal</div>
+          <div class="pill">Cañón estrecho</div>
+          <div class="pill">Tramo de alta pendiente</div>
+          <div class="pill">Vocación hidroenergética</div>
+        </div>
+      </div>
+
+      <div>
+        <div class="project-image-card">
+          <!-- Foto 2: Presa / estructura hidráulica -->
+          <img src="https://images.unsplash.com/photo-1621244410683-40e7f4218860?auto=format&fit=crop&w=1200&q=80" alt="Infraestructura hidráulica en montaña" />
+          <div class="project-caption">
+            <strong>Esquema conceptual de obra de captación y generación</strong>
+            <br />
+            <span>
+              Bocatoma lateral, canal de conducción en ladera, cámara de carga y tubería forzada
+              hacia casa de máquinas ubicada aguas abajo. El diseño detallado se realizará con base
+              en los criterios hidráulicos vistos en clase.
+            </span>
+            <div class="badge-green">Proyecto de pasada (run-of-river)</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EQUIPO -->
+  <section id="equipo">
+    <h2 class="section-title">Equipo de trabajo</h2>
+    <p class="section-subtitle">
+      El proyecto es desarrollado por cinco ingenieros civiles que combinan distintas áreas
+      de especialidad, permitiendo abordar el diseño de la PCH desde una perspectiva integral.
+    </p>
+
+    <div class="team-grid">
+      <div class="team-card">
+        <div class="team-badge-dot"></div>
+        <div class="team-role">HIDRÁULICA</div>
+        <strong>Samuel Vargas Peña</strong>
+        <p>
+          Responsable del análisis de caudales y del diseño hidráulico del sistema de
+          captación y conducción del proyecto.
+        </p>
+      </div>
+
+      <div class="team-card">
+        <div class="team-badge-dot"></div>
+        <div class="team-role">GEOTECNIA</div>
+        <strong>Daniel Felipe Méndez</strong>
+        <p>
+          Encargado de la evaluación geotécnica, la estabilidad de taludes y el análisis de
+          suelos para la zona de intervención.
+        </p>
+      </div>
+
+      <div class="team-card">
+        <div class="team-badge-dot"></div>
+        <div class="team-role">ESTRUCTURAS</div>
+        <strong>David Naranjo</strong>
+        <p>
+          Especialista en el diseño estructural de la presa, el canal de conducción y las
+          obras civiles complementarias.
+        </p>
+      </div>
+
+      <div class="team-card">
+        <div class="team-badge-dot"></div>
+        <div class="team-role">TOPOGRAFÍA & SIG</div>
+        <strong>Juan Esteban Martínez</strong>
+        <p>
+          Apoya el análisis del relieve, los levantamientos topográficos y la modelación
+          espacial del área de estudio.
+        </p>
+      </div>
+
+      <div class="team-card">
+        <div class="team-badge-dot"></div>
+        <div class="team-role">GESTIÓN DE PROYECTOS</div>
+        <strong>Jorge Andrés Navarro</strong>
+        <p>
+          Responsable de la planificación, integración técnica y evaluación general de la
+          viabilidad del proyecto.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACTO -->
+  <section id="contacto">
+    <h2 class="section-title">Contacto y presentación</h2>
+    <p class="section-subtitle">
+      Este sitio web se utiliza como apoyo visual para la presentación de la Tarea 4 de
+      Hidráulica, mostrando la estructura básica de la empresa, el contexto del proyecto y
+      el equipo responsable del diseño.
+    </p>
+
+    <div class="contact-grid">
+      <div class="contact-info">
+        <p><strong>Correo de contacto (académico):</strong></p>
+        <p>
+          <a href="mailto:contacto.hidraandina@gmail.com">contacto.hidraandina@gmail.com</a>
+        </p>
+        <p><strong>Ciudad:</strong> Bogotá D.C., Colombia</p>
+        <p><strong>Proyecto:</strong> Diseño conceptual de una pequeña central hidroeléctrica en el Río Negro.</p>
+        <p style="margin-top:0.5rem;" class="muted">
+          Para efectos académicos, toda la información técnica será desarrollada en el informe
+          escrito y en la presentación de la Tarea 4; esta página resume únicamente la identidad
+          del equipo y el contexto general del proyecto.
+        </p>
+      </div>
+
+      <div class="contact-card">
+        <h3>Presentación en clase</h3>
+        <p>
+          Durante la exposición, este sitio puede servir como portada visual para introducir
+          la empresa, el lugar del proyecto y los integrantes del equipo antes de entrar en
+          los detalles técnicos (hidráulica, diseño de la rápida, rebosadero y disipación).
+        </p>
+        <div class="contact-chip-row">
+          <div class="contact-chip">Tarea 4 – Hidráulica</div>
+          <div class="contact-chip">Ingeniería Civil</div>
+          <div class="contact-chip">Río Negro, Cundinamarca–Boyacá</div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  © 2025 <span>HidraAndina Consultants</span> · Sitio web de presentación académica.
+</footer>
+
+</body>
+</html>
